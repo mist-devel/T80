@@ -1,5 +1,18 @@
 --------------------------------------------------------------------------------
 -- ****
+-- T80(d) fixes by Sergey Potapov, 2026, checked against the ep4spectrum T80
+-- (z80full, z80ccf, z80memptr clean):
+--  - SCF/CCF: X/Y flags from (Q xor F) or A, Q being whether the previous
+--    instruction wrote the flags (POP AF, EX AF,AF', SET, RES do not).
+--  - Block instructions about to repeat take X/Y from PC; INxR/OTxR also
+--    correct H and P/V.
+--  - MEMPTR after LD A,(BC), LD A,(DE), LD A,(nn) and an interrupted
+--    INxR/OTxR.
+--  - NMI acknowledge takes 11 T-states (no automatic wait states).
+--  - OTIR/OTDR keep the port address (BC) on the bus through their repeat
+--    T-states, so ULA contention is judged against it.
+--
+-- ****
 -- T80(c) core. Attempt to finish all undocumented features and provide
 --              accurate timings.
 -- Version 350.
