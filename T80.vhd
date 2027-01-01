@@ -1085,6 +1085,8 @@ begin
 				(TState = 3 and MCycle = "001" and IncDec_16(2) = '1')) and XY_State = "00" else
 			XY_State(1) & "11" when (TState = 2 or
 				(TState = 3 and MCycle = "001" and IncDec_16(2) = '1')) and IncDec_16(1 downto 0) = "10" else
+			Alternate & IncDec_16(1 downto 0) when TState = 2 or
+				(TState = 3 and MCycle = "001" and IncDec_16(2) = '1') else
 			-- EX HL,DL
 			Alternate & "10" when ExchangeDH = '1' and TState = 3 else
 			Alternate & "01" when (ExchangeDH = '1' or I_MULU = '1') and TState = 4 else
